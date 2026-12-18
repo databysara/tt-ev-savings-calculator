@@ -19,23 +19,23 @@ details{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}summar
 @media(max-width:800px){.layout{grid-template-columns:1fr}.results{position:static}}@media(max-width:430px){.two{grid-template-columns:1fr}.compare{grid-template-columns:1fr 1fr}.metric .pct{font-size:1.55rem}header{padding:23px 19px}.panel{padding:17px}}
 </style></head>
 <body><div class="wrap">
-<header><div class="eyebrow">Trinidad & Tobago · EV community calculator</div><h1>EV Savings Calculator</h1><p>Compare the monthly fuel savings from driving electric with the additional electricity tariff and renewable energy surcharge associated with EV charging.</p></header>
+<header><div class="eyebrow">EV Owners of Trinidad & Tobago · community calculator</div><h1>EV Savings Calculator</h1><p>Compare the monthly fuel savings driving an EV before and after the renewable energy surcharge.</p></header>
 <main class="layout">
 <section class="panel">
-<h2>Enter your household and vehicle details</h2>
+<h2>Enter your household and EV details</h2>
 <div class="section"><h3>1. Household electricity usage</h3>
 <div class="field"><label for="tier">Household usage tier (per two-month bill)</label><select id="tier">
-<option value="2000">Up to 2,000 kWh</option><option value="2700">2,001–2,700 kWh</option><option value="3000">2,701–3,000 kWh</option><option value="3500">3,001–3,500 kWh</option><option value="6000">3,501–6,000 kWh</option><option value="6000">Over 6,000 kWh (uses 6,000 kWh estimate)</option></select><p class="hint">The calculator uses the maximum consumption in the selected tier. The final tier has no upper limit, so 6,000 kWh is used as an estimate.</p></div>
-<div class="field"><label for="actual">Actual household usage (kWh per two-month bill) – optional</label><input id="actual" type="number" min="0" step="0.1" value="0"><p class="hint">Enter your actual bill consumption to override the tier estimate. Leave at 0 if you want to use the dropdown.</p></div>
-<div class="field"><label for="includes">Does the actual usage entered above include EV charging?</label><select id="includes"><option value="No">No</option><option value="Yes">Yes</option></select><p class="hint">If Yes, estimated EV charging consumption for the two-month period is subtracted to calculate household usage without the EV.</p></div>
+<option value="2000">Up to 2,000 kWh</option><option value="2700">2,001–2,700 kWh</option><option value="3000">2,701–3,000 kWh</option><option value="3500">3,001–3,500 kWh</option><option value="6000">3,501–6,000 kWh</option><option value="6000">Over 6,000 kWh (uses 6,000 kWh estimate)</option></select><p class="hint">Use this dropdown if you do not know your actual consumption.</p></div>
+<div class="field"><label for="actual">Actual household usage (kWh per two-month bill) – optional</label><input id="actual" type="number" min="0" step="0.1" value="0"><p class="hint">Enter your actual bill consumption if you have it. This will override the tier estimate above. Leave at 0 if you want to use the dropdown.</p></div>
+<div class="field"><label for="includes">Does your actual household usage entered above include EV charging?</label><select id="includes"><option value="No">No</option><option value="Yes">Yes</option></select><p class="hint">Select "Yes" if you already charge your EV at home and it is included in the actual consumption you entered above; the estimated EV charging consumption for the two-month period is subtracted to calculate household usage without the EV.</p></div>
 </div>
-<div class="section"><h3>2. Previous fuel expenditure</h3><div class="field"><label for="fuel">Previous monthly fuel spend with ICE vehicle (TT$)</label><input id="fuel" class="input" type="number" min="0" step=".01" value="800"></div></div>
+<div class="section"><h3>2. Previous fuel expenditure</h3><div class="field"><label for="fuel">Previous monthly fuel spend with ICE vehicle (TT$)</label><input id="fuel" class="input" type="number" min="0" step="50" value="1200"></div></div>
 <div class="section"><h3>3. EV and charging habits</h3><div class="two">
-<div class="field"><label for="battery">EV battery capacity (kWh)</label><input id="battery" type="number" min="0" step=".1" value="80"></div>
-<div class="field"><label for="sessions">Charging sessions per week</label><input id="sessions" type="number" min="0" step=".1" value="2"></div>
-<div class="field"><label for="charge">Average charge level per session (%)</label><input id="charge" type="number" min="0" max="100" step="1" value="100"><p class="hint">For example, 50% means each session adds half the battery capacity.</p></div>
-<div class="field"><label for="losses">Charging energy losses (%)</label><input id="losses" type="number" min="0" step=".1" value="0"><p class="hint">Accounts for electricity lost during charging. Use 0% if you do not want to include losses.</p></div>
-</div><div class="note">Yellow fields are user inputs. Results recalculate automatically. Monthly charging is calculated using 4 weeks per month, matching your spreadsheet.</div></div>
+<div class="field"><label for="battery">EV battery capacity (kWh)</label><input id="battery" type="number" min="0" step="5" value="80"></div>
+<div class="field"><label for="sessions">Charging sessions per week</label><input id="sessions" type="number" min="0" step=".5" value="2"></div>
+<div class="field"><label for="charge">Average charge level per session (%)</label><input id="charge" type="number" min="0" max="100" step="5" value="100"><p class="hint">For example, 50% means each session adds half the battery capacity.</p></div>
+<div class="field"><label for="losses">Charging energy losses (%)</label><input id="losses" type="number" min="0" step="5" value="0"><p class="hint">Accounts for electricity lost during charging. Use 0% if you do not want to include losses.</p></div>
+</div><div class="note">Yellow fields are user inputs. Results recalculate automatically. Monthly charging is calculated using 4 weeks per month.</div></div>
 <div id="error" class="error" role="alert"></div>
 <div class="actions"><button id="copy" type="button">Copy my results</button><button id="reset" class="secondary" type="button">Reset inputs</button></div>
 </section>
@@ -54,16 +54,16 @@ details{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}summar
 <details><summary>Tariff and surcharge assumptions</summary>
 <p>These are the assumptions in your uploaded spreadsheet. The surcharge is calculated progressively across the consumption bands.</p>
 <div class="rategrid">
-<label for="r1">Existing tariff: first 400 kWh (TT$/kWh)</label><input id="r1" type="number" min="0" step=".01" value=".26">
-<label for="r2">Existing tariff: 401–1,000 kWh (TT$/kWh)</label><input id="r2" type="number" min="0" step=".01" value=".32">
-<label for="r3">Existing tariff: above 1,000 kWh (TT$/kWh)</label><input id="r3" type="number" min="0" step=".01" value=".37">
-<label for="customer">Customer charge per two-month bill (TT$)</label><input id="customer" type="number" min="0" step=".01" value="6">
-<label for="s1">Surcharge: first 2,000 kWh (TT$/kWh)</label><input id="s1" type="number" min="0" step=".01" value="0">
-<label for="s2">Surcharge: 2,001–2,700 kWh (TT$/kWh)</label><input id="s2" type="number" min="0" step=".01" value=".85">
-<label for="s3">Surcharge: 2,701–3,000 kWh (TT$/kWh)</label><input id="s3" type="number" min="0" step=".01" value="1">
-<label for="s4">Surcharge: 3,001–3,500 kWh (TT$/kWh)</label><input id="s4" type="number" min="0" step=".01" value="1.2">
-<label for="s5">Surcharge: 3,501–6,000 kWh (TT$/kWh)</label><input id="s5" type="number" min="0" step=".01" value="1.4">
-<label for="s6">Surcharge: above 6,000 kWh (TT$/kWh)</label><input id="s6" type="number" min="0" step=".01" value="1.7">
+<input id="r1" type="number" value=".26" readonly>
+<input id="r2" type="number" value=".32" readonly>
+<input id="r3" type="number" value=".37" readonly>
+<input id="customer" type="number" value="6" readonly>
+<input id="s1" type="number" value="0" readonly>
+<input id="s2" type="number" value=".85" readonly>
+<input id="s3" type="number" value="1" readonly>
+<input id="s4" type="number" value="1.2" readonly>
+<input id="s5" type="number" value="1.4" readonly>
+<input id="s6" type="number" value="1.7" readonly>
 </div><p>Customer charge is included in both estimated bills, so it cancels out when calculating the additional cost attributable to EV charging.</p></details>
 </aside></main><div class="foot">Calculations happen in your browser. No sign-in, personal data collection or shared inputs. Estimates only; verify current T&amp;TEC rates and your actual bill.</div></div>
 <script>
