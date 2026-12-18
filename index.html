@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="EV savings calculator for Trinidad and Tobago, based on household electricity usage and the renewable energy surcharge.">
+<title>EV Savings Calculator | Trinidad & Tobago</title>
+<style>
+:root{--navy:#17365d;--ink:#1d2939;--muted:#667085;--line:#d9e1e8;--bg:#f3f6f9;--white:#fff;--yellow:#fff2cc;--blue:#eaf2f8;--green:#e2f0d9;--orange:#fce4d6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.wrap{max-width:1100px;margin:auto;padding:25px 16px 45px}
+header{background:linear-gradient(130deg,#17365d,#285b78);color:white;padding:27px 30px;border-radius:20px}header .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700;opacity:.85}h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.12;margin:8px 0}header p{margin:0;color:#e6eef5;max-width:760px}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:18px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 7px 22px #17365d0d}h2{font-size:1.15rem;color:var(--navy);margin:0 0 15px}h3{font-size:1rem;margin:0 0 12px;color:var(--navy)}.section{padding-bottom:17px;margin-bottom:17px;border-bottom:1px solid var(--line)}.section:last-child{border:0;padding:0;margin:0}
+.field{margin-bottom:13px}.field:last-child{margin-bottom:0}label{display:block;font-weight:650;font-size:.9rem;margin-bottom:5px}.hint{font-size:.78rem;color:var(--muted);margin:5px 0 0}
+input,select{width:100%;min-height:44px;padding:9px 11px;border:1px solid #c9d3dd;border-radius:9px;background:var(--yellow);font:inherit;color:var(--ink)}input:focus,select:focus{outline:3px solid #c5deef;border-color:#5486a6}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{background:#f5f8fb;border-radius:10px;padding:11px;font-size:.82rem;color:#566579}
+.results{align-self:start;position:sticky;top:14px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.metric{padding:14px;border-radius:12px;background:var(--green)}.metric.after{background:var(--orange)}.metric .tag{font-size:.74rem;font-weight:750;color:#566579}.metric .pct{font-size:1.85rem;font-weight:850;color:var(--navy);line-height:1.3}.metric small{font-size:.78rem;color:#59697b}
+.highlight{background:var(--blue);padding:15px;border-radius:12px;margin:10px 0}.highlight .muted{font-size:.82rem;color:var(--muted)}.highlight .amount{font-size:1.9rem;font-weight:850;color:var(--navy)}
+.rowline{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf0f3;font-size:.88rem}.rowline:last-child{border:0}.rowline span{color:#59697b}.rowline strong{text-align:right;font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}button{border:0;border-radius:9px;padding:11px 15px;background:var(--navy);color:white;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#e8eef4;color:var(--navy)}button:hover{filter:brightness(1.08)}
+details{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}summary{font-weight:700;color:var(--navy);cursor:pointer}details p,details li{font-size:.82rem;color:#59697b}.rategrid{display:grid;grid-template-columns:1fr 115px;gap:8px 12px;align-items:center;margin-top:12px}.rategrid label{font-size:.82rem;font-weight:500;margin:0}.rategrid input{min-height:36px;padding:6px 8px}.error{color:#a33218;font-size:.8rem;min-height:1.2em;margin-top:8px}.foot{text-align:center;color:#748195;font-size:.77rem;margin-top:18px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.results{position:static}}@media(max-width:430px){.two{grid-template-columns:1fr}.compare{grid-template-columns:1fr 1fr}.metric .pct{font-size:1.55rem}header{padding:23px 19px}.panel{padding:17px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="eyebrow">Trinidad & Tobago · EV community calculator</div><h1>EV Savings Calculator</h1><p>Compare the monthly fuel savings from driving electric with the additional electricity tariff and renewable energy surcharge associated with EV charging.</p></header>
+<main class="layout">
+<section class="panel">
+<h2>Enter your household and vehicle details</h2>
+<div class="section"><h3>1. Household electricity usage</h3>
+<div class="field"><label for="tier">Household usage tier (per two-month bill)</label><select id="tier">
+<option value="2000">Up to 2,000 kWh</option><option value="2700">2,001–2,700 kWh</option><option value="3000">2,701–3,000 kWh</option><option value="3500">3,001–3,500 kWh</option><option value="6000">3,501–6,000 kWh</option><option value="6000">Over 6,000 kWh (uses 6,000 kWh estimate)</option></select><p class="hint">The calculator uses the maximum consumption in the selected tier. The final tier has no upper limit, so 6,000 kWh is used as an estimate.</p></div>
+<div class="field"><label for="actual">Actual household usage (kWh per two-month bill) – optional</label><input id="actual" type="number" min="0" step="0.1" value="0"><p class="hint">Enter your actual bill consumption to override the tier estimate. Leave at 0 if you want to use the dropdown.</p></div>
+<div class="field"><label for="includes">Does the actual usage entered above include EV charging?</label><select id="includes"><option value="No">No</option><option value="Yes">Yes</option></select><p class="hint">If Yes, estimated EV charging consumption for the two-month period is subtracted to calculate household usage without the EV.</p></div>
+</div>
+<div class="section"><h3>2. Previous fuel expenditure</h3><div class="field"><label for="fuel">Previous monthly fuel spend with ICE vehicle (TT$)</label><input id="fuel" class="input" type="number" min="0" step=".01" value="800"></div></div>
+<div class="section"><h3>3. EV and charging habits</h3><div class="two">
+<div class="field"><label for="battery">EV battery capacity (kWh)</label><input id="battery" type="number" min="0" step=".1" value="80"></div>
+<div class="field"><label for="sessions">Charging sessions per week</label><input id="sessions" type="number" min="0" step=".1" value="2"></div>
+<div class="field"><label for="charge">Average charge level per session (%)</label><input id="charge" type="number" min="0" max="100" step="1" value="100"><p class="hint">For example, 50% means each session adds half the battery capacity.</p></div>
+<div class="field"><label for="losses">Charging energy losses (%)</label><input id="losses" type="number" min="0" step=".1" value="0"><p class="hint">Accounts for electricity lost during charging. Use 0% if you do not want to include losses.</p></div>
+</div><div class="note">Yellow fields are user inputs. Results recalculate automatically. Monthly charging is calculated using 4 weeks per month, matching your spreadsheet.</div></div>
+<div id="error" class="error" role="alert"></div>
+<div class="actions"><button id="copy" type="button">Copy my results</button><button id="reset" class="secondary" type="button">Reset inputs</button></div>
+</section>
+<aside class="panel results" aria-live="polite"><h2>Your estimated monthly savings</h2>
+<div class="compare"><div class="metric"><div class="tag">BEFORE SURCHARGE</div><div class="pct" id="beforePct">—</div><small id="beforeMoney">—</small></div><div class="metric after"><div class="tag">AFTER SURCHARGE</div><div class="pct" id="afterPct">—</div><small id="afterMoney">—</small></div></div>
+<div class="highlight"><div class="muted">Additional EV electricity cost incl. surcharge / month</div><div class="amount" id="evCost">—</div></div>
+<div class="rowline"><span>EV electricity required per month</span><strong id="evMonthly">—</strong></div>
+<div class="rowline"><span>EV electricity required per two-month bill</span><strong id="evTwo">—</strong></div>
+<div class="rowline"><span>Additional electricity tariff / month</span><strong id="tariffExtra">—</strong></div>
+<div class="rowline"><span>Additional renewable surcharge / month</span><strong id="surchargeExtra">—</strong></div>
+<div class="rowline"><span>Previous monthly fuel spend avoided</span><strong id="fuelAvoided">—</strong></div>
+<div class="rowline"><span>Net monthly savings BEFORE surcharge</span><strong id="netBefore">—</strong></div>
+<div class="rowline"><span>Net monthly savings AFTER surcharge</span><strong id="netAfter">—</strong></div>
+<div class="rowline"><span>Reduction in savings</span><strong id="reduction">—</strong></div>
+<div class="note" id="summary" style="margin-top:13px">Enter your details to calculate your savings.</div>
+<details><summary>Tariff and surcharge assumptions</summary>
+<p>These are the assumptions in your uploaded spreadsheet. The surcharge is calculated progressively across the consumption bands.</p>
+<div class="rategrid">
+<label for="r1">Existing tariff: first 400 kWh (TT$/kWh)</label><input id="r1" type="number" min="0" step=".01" value=".26">
+<label for="r2">Existing tariff: 401–1,000 kWh (TT$/kWh)</label><input id="r2" type="number" min="0" step=".01" value=".32">
+<label for="r3">Existing tariff: above 1,000 kWh (TT$/kWh)</label><input id="r3" type="number" min="0" step=".01" value=".37">
+<label for="customer">Customer charge per two-month bill (TT$)</label><input id="customer" type="number" min="0" step=".01" value="6">
+<label for="s1">Surcharge: first 2,000 kWh (TT$/kWh)</label><input id="s1" type="number" min="0" step=".01" value="0">
+<label for="s2">Surcharge: 2,001–2,700 kWh (TT$/kWh)</label><input id="s2" type="number" min="0" step=".01" value=".85">
+<label for="s3">Surcharge: 2,701–3,000 kWh (TT$/kWh)</label><input id="s3" type="number" min="0" step=".01" value="1">
+<label for="s4">Surcharge: 3,001–3,500 kWh (TT$/kWh)</label><input id="s4" type="number" min="0" step=".01" value="1.2">
+<label for="s5">Surcharge: 3,501–6,000 kWh (TT$/kWh)</label><input id="s5" type="number" min="0" step=".01" value="1.4">
+<label for="s6">Surcharge: above 6,000 kWh (TT$/kWh)</label><input id="s6" type="number" min="0" step=".01" value="1.7">
+</div><p>Customer charge is included in both estimated bills, so it cancels out when calculating the additional cost attributable to EV charging.</p></details>
+</aside></main><div class="foot">Calculations happen in your browser. No sign-in, personal data collection or shared inputs. Estimates only; verify current T&amp;TEC rates and your actual bill.</div></div>
+<script>
+(()=>{const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('en-TT',{style:'currency',currency:'TTD',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number.isFinite(n)?n:0);
+const num=n=>new Intl.NumberFormat('en-TT',{maximumFractionDigits:2}).format(n);
+const percent=n=>(n*100).toFixed(1)+'%';
+let shareText='';
+function calc(){
+ const ids=['actual','fuel','battery','sessions','charge','losses','r1','r2','r3','customer','s1','s2','s3','s4','s5','s6'];
+ const v={}; for(const id of ids)v[id]=Number($(id).value);
+ if(ids.some(id=>!Number.isFinite(v[id])||v[id]<0)||v.charge>100){$('error').textContent='Please enter valid non-negative numbers. Charge level must be between 0% and 100%.';return;}
+ $('error').textContent='';
+ const evMonth=v.battery*v.sessions*4*(v.charge/100)*(1+v.losses/100);
+ const ev2=evMonth*2;
+ const household=v.actual>0?($('includes').value==='Yes'?Math.max(v.actual-ev2,0):v.actual):Number($('tier').value);
+ const total=household+ev2;
+ const tariff=k=>Math.min(k,400)*v.r1+Math.max(Math.min(k-400,600),0)*v.r2+Math.max(k-1000,0)*v.r3+v.customer;
+ const surcharge=k=>Math.max(Math.min(k-2000,700),0)*v.s2+Math.max(Math.min(k-2700,300),0)*v.s3+Math.max(Math.min(k-3000,500),0)*v.s4+Math.max(Math.min(k-3500,2500),0)*v.s5+Math.max(k-6000,0)*v.s6;
+ const tariffExtra=(tariff(total)-tariff(household))/2;
+ const surchargeExtra=(surcharge(total)-surcharge(household))/2;
+ const cost=tariffExtra+surchargeExtra;
+ const before=v.fuel-tariffExtra, after=v.fuel-cost;
+ const beforePct=v.fuel?before/v.fuel:0, afterPct=v.fuel?after/v.fuel:0;
+ const reduction=beforePct-afterPct;
+ const out={beforePct,afterPct,before,after,evMonth,ev2,tariffExtra,surchargeExtra,cost,fuel:v.fuel,reduction,household,total};
+ $('beforePct').textContent=percent(beforePct);$('afterPct').textContent=percent(afterPct);
+ $('beforeMoney').textContent=fmt(before)+' net savings/month';$('afterMoney').textContent=fmt(after)+' net savings/month';
+ $('evCost').textContent=fmt(cost);$('evMonthly').textContent=num(evMonth)+' kWh';$('evTwo').textContent=num(ev2)+' kWh';
+ $('tariffExtra').textContent=fmt(tariffExtra);$('surchargeExtra').textContent=fmt(surchargeExtra);
+ $('fuelAvoided').textContent=fmt(v.fuel);$('netBefore').textContent=fmt(before);$('netAfter').textContent=fmt(after);$('reduction').textContent=percent(reduction);
+ $('summary').textContent=after>=0?`Based on these entries, estimated net savings after the surcharge are ${fmt(after)} per month.`:`Based on these entries, EV electricity costs exceed previous fuel spending by ${fmt(Math.abs(after))} per month.`;
+ shareText=['EV Savings Calculator – Trinidad & Tobago',`Household consumption without EV: ${num(household)} kWh per two-month bill`,`Total household consumption with EV: ${num(total)} kWh per two-month bill`,`Previous monthly fuel spend: ${fmt(v.fuel)}`,`Battery capacity: ${num(v.battery)} kWh`,`Charging sessions per week: ${num(v.sessions)}`,`Average charge per session: ${num(v.charge)}%`,`Charging energy losses: ${num(v.losses)}%`,`EV electricity per month: ${num(evMonth)} kWh`,`Additional tariff cost/month: ${fmt(tariffExtra)}`,`Additional surcharge/month: ${fmt(surchargeExtra)}`,`Total additional EV electricity cost/month: ${fmt(cost)}`,`Net savings before surcharge: ${fmt(before)} (${percent(beforePct)})`,`Net savings after surcharge: ${fmt(after)} (${percent(afterPct)})`,`Reduction in savings: ${percent(reduction)}`,'Estimate only; verify current T&TEC rates and actual bill.'].join('\\n');
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));
+$('reset').addEventListener('click',()=>{const defaults={tier:'6000',actual:'0',includes:'No',fuel:'800',battery:'80',sessions:'2',charge:'100',losses:'0',r1:'.26',r2:'.32',r3:'.37',customer:'6',s1:'0',s2:'.85',s3:'1',s4:'1.2',s5:'1.4',s6:'1.7'};for(const [k,val] of Object.entries(defaults))$(k).value=val;calc();});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText);$('copy').textContent='Copied!';setTimeout(()=>$('copy').textContent='Copy my results',1600);}catch(e){window.prompt('Copy your results:',shareText);}});
+calc();
+})();
+</script></body></html>
