@@ -1,12 +1,4 @@
-# EV Savings Calculator — based on the user's uploaded Google Sheets export
-
-## Publish with GitHub Pages
-1. Sign in to https://github.com and create a new **public** repository, e.g. `tt-ev-savings-calculator`.
-2. Upload `index.html` to the repository root and commit.
-3. Open **Settings → Pages**.
-4. Under Build and deployment, select **Deploy from a branch**.
-5. Select branch `main` and folder `/(root)`, then Save.
-6. GitHub Pages will display the public website URL when deployment completes.
+# EV Savings Calculator
 
 ## Calculation logic carried over from the workbook
 - Household tier dropdown uses the top of each band: 2,000 / 2,700 / 3,000 / 3,500 / 6,000 / 6,000 kWh.
