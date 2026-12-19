@@ -45,34 +45,51 @@ details{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}summar
 
 <details open>
   <summary>Monthly summary</summary>
+
+  <h3 style="margin-top:12px">EV Charging</h3>
   <div class="rowline"><span>EV charging consumption per month</span><strong id="evMonthly">—</strong></div>
-  <div class="rowline"><span>EV charging consumption electricity tariff / month</span><strong id="tariffExtra">—</strong></div>
-  <div class="rowline"><span>EV charging renewable surcharge / month</span><strong id="surchargeExtra">—</strong></div>
-  <div class="rowline"><span>Existing electricity tariff (excl. EV) / month</span><strong id="householdTariff">—</strong></div>
-  <div class="rowline"><span>Renewable energy surcharge (excl. EV) / month</span><strong id="householdSurcharge">—</strong></div>
-  <div class="rowline"><span>Total household electricity cost (excl. EV) / month</span><strong id="householdCost">—</strong></div>
-  <div class="rowline"><span>Total electricity tariff (incl. EV) / month</span><strong id="totalTariff">—</strong></div>
-  <div class="rowline"><span>Total renewable energy surcharge (incl. EV) / month</span><strong id="totalSurcharge">—</strong></div>
-  <div class="rowline"><span>Total household electricity cost (incl. EV) / month</span><strong id="totalHouseholdCost">—</strong></div>
-  <div class="rowline"><span>Previous monthly fuel spend avoided</span><strong id="fuelAvoided">—</strong></div>
-  <div class="rowline"><span>Net monthly savings BEFORE surcharge</span><strong id="netBefore">—</strong></div>
-  <div class="rowline"><span>Net monthly savings AFTER surcharge</span><strong id="netAfter">—</strong></div>
-  <div class="rowline"><span>Reduction in savings</span><strong id="reduction">—</strong></div>
+  <div class="rowline"><span>EV charging consumption electricity fee / month</span><strong id="tariffExtra">—</strong></div>
+  <div class="rowline"><span>EV charging New Renewable surcharge / month</span><strong id="surchargeExtra">—</strong></div>
+
+  <h3 style="margin-top:16px">Household Consumption without EV</h3>
+  <div class="rowline"><span>Household electricity consumption per month</span><strong id="householdUsage1">—</strong></div>
+  <div class="rowline"><span>Existing electricity fee / month</span><strong id="householdTariff">—</strong></div>
+  <div class="rowline"><span>New Renewable energy surcharge / month</span><strong id="householdSurcharge">—</strong></div>
+  <div class="rowline"><span>Total household electricity costs (fee + surcharge) / month</span><strong id="householdCost">—</strong></div>
+
+  <h3 style="margin-top:16px">Household Consumption with EV</h3>
+  <div class="rowline"><span>Household electricity consumption (incl. EV) per month</span><strong id="totalUsage1">—</strong></div>
+  <div class="rowline"><span>Existing Electricity fee (incl. EV) / month</span><strong id="totalTariff">—</strong></div>
+  <div class="rowline"><span>New Renewable energy surcharge (incl. EV) / month</span><strong id="totalSurcharge">—</strong></div>
+  <div class="rowline"><span>Total household electricity costs (fee + surcharge) (incl. EV) / month</span><strong id="totalHouseholdCost">—</strong></div>
+
+  <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
+    <div class="rowline"><span>Previous monthly fuel spend avoided</span><strong id="fuelAvoided">—</strong></div>
+    <div class="rowline"><span>Net monthly savings BEFORE surcharge</span><strong id="netBefore">—</strong></div>
+    <div class="rowline"><span>Net monthly savings AFTER surcharge</span><strong id="netAfter">—</strong></div>
+    <div class="rowline"><span>Reduction in savings</span><strong id="reduction">—</strong></div>
+  </div>
 </details>
 
 <details>
   <summary>Two-month bill summary</summary>
+
+  <h3 style="margin-top:12px">EV Charging</h3>
   <div class="rowline"><span>EV charging consumption per two-month bill</span><strong id="evTwo">—</strong></div>
-  <div class="rowline"><span>EV charging consumption electricity tariff (2 months)</span><strong id="tariffExtra2">—</strong></div>
-  <div class="rowline"><span>EV charging renewable surcharge (2 months)</span><strong id="surchargeExtra2">—</strong></div>
-  <div class="rowline"><span>Household electricity consumption (excl. EV)</span><strong id="householdUsage">—</strong></div>
-  <div class="rowline"><span>Existing electricity tariff (excl. EV)</span><strong id="householdTariff2">—</strong></div>
-  <div class="rowline"><span>Renewable energy surcharge (excl. EV)</span><strong id="householdSurcharge2">—</strong></div>
-  <div class="rowline"><span>Total household electricity cost (excl. EV)</span><strong id="householdCost2">—</strong></div>
-  <div class="rowline"><span>Total household consumption (incl. EV)</span><strong id="totalUsage">—</strong></div>
-  <div class="rowline"><span>Total electricity tariff (incl. EV)</span><strong id="totalTariff2">—</strong></div>
-  <div class="rowline"><span>Total renewable energy surcharge (incl. EV)</span><strong id="totalSurcharge2">—</strong></div>
-  <div class="rowline"><span>Total household electricity cost (incl. EV)</span><strong id="totalHouseholdCost2">—</strong></div>
+  <div class="rowline"><span>EV charging consumption electricity fee (2 months)</span><strong id="tariffExtra2">—</strong></div>
+  <div class="rowline"><span>EV charging New Renewable surcharge (2 months)</span><strong id="surchargeExtra2">—</strong></div>
+
+  <h3 style="margin-top:16px">Household Consumption without EV</h3>
+  <div class="rowline"><span>Household electricity consumption</span><strong id="householdUsage">—</strong></div>
+  <div class="rowline"><span>Existing electricity fee</span><strong id="householdTariff2">—</strong></div>
+  <div class="rowline"><span>New Renewable energy surcharge</span><strong id="householdSurcharge2">—</strong></div>
+  <div class="rowline"><span>Total household electricity costs (fee + surcharge)</span><strong id="householdCost2">—</strong></div>
+
+  <h3 style="margin-top:16px">Household Consumption with EV</h3>
+  <div class="rowline"><span>Household electricity consumption (incl. EV)</span><strong id="totalUsage">—</strong></div>
+  <div class="rowline"><span>Existing Electricity fee (incl. EV)</span><strong id="totalTariff2">—</strong></div>
+  <div class="rowline"><span>New Renewable energy surcharge (incl. EV)</span><strong id="totalSurcharge2">—</strong></div>
+  <div class="rowline"><span>Total household electricity costs (fee + surcharge) (incl. EV)</span><strong id="totalHouseholdCost2">—</strong></div>
 </details>
 
 
@@ -137,10 +154,12 @@ function calc(){
  $('evCost').textContent=fmt(cost);$('evMonthly').textContent=num(evMonth)+' kWh';$('evTwo').textContent=num(ev2)+' kWh';
  $('tariffExtra').textContent=fmt(tariffExtra);$('surchargeExtra').textContent=fmt(surchargeExtra);
  $('householdUsage').textContent=num(household)+' kWh';
+ $('householdUsage1').textContent = num(household / 2) + ' kWh';
  $('householdTariff').textContent=fmt(householdTariff);
  $('householdSurcharge').textContent=fmt(householdSurcharge);
  $('householdCost').textContent=fmt(householdCost);
  $('totalUsage').textContent=num(total)+' kWh';
+ $('totalUsage1').textContent = num(total / 2) + ' kWh';
  $('totalTariff').textContent=fmt(totalTariff);
  $('totalSurcharge').textContent=fmt(totalSurcharge);
  $('totalHouseholdCost').textContent=fmt(totalHouseholdCost);
