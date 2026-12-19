@@ -24,11 +24,10 @@ details{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}summar
 <section class="panel">
 <h2>Enter your household and EV details</h2>
 <div class="section"><h3>1. Household electricity usage</h3>
-<div class="field"><label for="tier">Household usage tier (per two-month bill)</label><select id="tier">
-<option value="2000">Up to 2,000 kWh</option><option value="2700">2,001–2,700 kWh</option><option value="3000">2,701–3,000 kWh</option><option value="3500">3,001–3,500 kWh</option><option value="6000">3,501–6,000 kWh</option><option value="6000">Over 6,000 kWh (uses 6,000 kWh estimate)</option></select><p class="hint">Use this dropdown if you do not know your actual consumption.</p></div>
-<div class="field"><label for="actual">Actual household usage (kWh per two-month bill) – optional</label><input id="actual" type="number" min="0" step="0.1" value="0"><p class="hint">Enter your actual bill consumption if you have it. This will override the tier estimate above. Leave at 0 if you want to use the dropdown.</p></div>
+<div class="field"><label for="actual">Actual household usage (kWh per two-month bill)</label><input id="actual" type="number" min="0" step="10" value="2000"><p class="hint">Enter your actual two-month bill consumption in kWh.</p></div>
 <div class="field"><label for="includes">Does your actual household usage entered above include EV charging?</label><select id="includes"><option value="No">No</option><option value="Yes">Yes</option></select><p class="hint">Select "Yes" if you already charge your EV at home and it is included in the actual consumption you entered above; the estimated EV charging consumption for the two-month period is subtracted to calculate household usage without the EV.</p></div>
 </div>
+  
 <div class="section"><h3>2. Previous fuel expenditure</h3><div class="field"><label for="fuel">Previous monthly fuel spend with ICE vehicle (TT$)</label><input id="fuel" class="input" type="number" min="0" step="50" value="1200"></div></div>
 <div class="section"><h3>3. EV and charging habits</h3><div class="two">
 <div class="field"><label for="battery">EV battery capacity (kWh)</label><input id="battery" type="number" min="0" step="5" value="80"></div>
@@ -43,15 +42,17 @@ details{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}summar
 <div class="compare"><div class="metric"><div class="tag">BEFORE SURCHARGE</div><div class="pct" id="beforePct">—</div><small id="beforeMoney">—</small></div><div class="metric after"><div class="tag">AFTER SURCHARGE</div><div class="pct" id="afterPct">—</div><small id="afterMoney">—</small></div></div>
 <div class="highlight"><div class="muted">EV charging cost incl. surcharge / month</div><div class="amount" id="evCost">—</div></div>
 
-<details open>
-  <summary>Monthly summary</summary>
-
-  <h3 style="margin-top:12px">EV Charging</h3>
+<div style="margin-top:14px">
+  <h3>Monthly EV Charging</h3>
   <div class="rowline"><span>EV charging consumption per month</span><strong id="evMonthly">—</strong></div>
   <div class="rowline"><span>EV charging consumption electricity fee / month</span><strong id="tariffExtra">—</strong></div>
   <div class="rowline"><span>EV charging New Renewable surcharge / month</span><strong id="surchargeExtra">—</strong></div>
+</div>
 
-  <h3 style="margin-top:16px">Household Consumption without EV</h3>
+<details>
+  <summary>Monthly summary</summary>
+
+  <h3 style="margin-top:12px">Household Consumption without EV</h3>
   <div class="rowline"><span>Household electricity consumption per month</span><strong id="householdUsage1">—</strong></div>
   <div class="rowline"><span>Existing electricity fee / month</span><strong id="householdTariff">—</strong></div>
   <div class="rowline"><span>New Renewable energy surcharge / month</span><strong id="householdSurcharge">—</strong></div>
@@ -124,7 +125,7 @@ function calc(){
  $('error').textContent='';
  const evMonth=v.battery*v.sessions*4*(v.charge/100)*(1+v.losses/100);
  const ev2=evMonth*2;
- const household=v.actual>0?($('includes').value==='Yes'?Math.max(v.actual-ev2,0):v.actual):Number($('tier').value);
+ const household = $('includes').value === 'Yes' ? Math.max(v.actual - ev2, 0) : v.actual;
  const total=household+ev2;
  const tariff=k=>Math.min(k,400)*v.r1+Math.max(Math.min(k-400,600),0)*v.r2+Math.max(k-1000,0)*v.r3+v.customer;
  const surcharge=k=>Math.max(Math.min(k-2000,700),0)*v.s2+Math.max(Math.min(k-2700,300),0)*v.s3+Math.max(Math.min(k-3000,500),0)*v.s4+Math.max(Math.min(k-3500,2500),0)*v.s5+Math.max(k-6000,0)*v.s6;
@@ -176,7 +177,7 @@ function calc(){
  shareText=['EV Savings Calculator – Trinidad & Tobago',`Household consumption without EV: ${num(household)} kWh per two-month bill`,`Total household consumption with EV: ${num(total)} kWh per two-month bill`,`Previous monthly fuel spend: ${fmt(v.fuel)}`,`Battery capacity: ${num(v.battery)} kWh`,`Charging sessions per week: ${num(v.sessions)}`,`Average charge per session: ${num(v.charge)}%`,`Charging energy losses: ${num(v.losses)}%`,`EV electricity per month: ${num(evMonth)} kWh`,`Additional tariff cost/month: ${fmt(tariffExtra)}`,`Additional surcharge/month: ${fmt(surchargeExtra)}`,`Total additional EV electricity cost/month: ${fmt(cost)}`,`Net savings before surcharge: ${fmt(before)} (${percent(beforePct)})`,`Net savings after surcharge: ${fmt(after)} (${percent(afterPct)})`,`Reduction in savings: ${percent(reduction)}`,'Estimate only; verify current T&TEC rates and actual bill.'].join('\\n');
 }
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));
-$('reset').addEventListener('click',()=>{const defaults={tier:'6000',actual:'0',includes:'No',fuel:'800',battery:'80',sessions:'2',charge:'100',losses:'0',r1:'.26',r2:'.32',r3:'.37',customer:'6',s1:'0',s2:'.85',s3:'1',s4:'1.2',s5:'1.4',s6:'1.7'};for(const [k,val] of Object.entries(defaults))$(k).value=val;calc();});
+$('reset').addEventListener('click',()=>{const defaults={actual:'2000',includes:'No',fuel:'800',battery:'80',sessions:'2',charge:'100',losses:'0',r1:'.26',r2:'.32',r3:'.37',customer:'6',s1:'0',s2:'.85',s3:'1',s4:'1.2',s5:'1.4',s6:'1.7'};for(const [k,val] of Object.entries(defaults))$(k).value=val;calc();});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText);$('copy').textContent='Copied!';setTimeout(()=>$('copy').textContent='Copy my results',1600);}catch(e){window.prompt('Copy your results:',shareText);}});
 calc();
 })();
