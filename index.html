@@ -34,20 +34,21 @@ details{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}summar
 <div class="field"><label for="sessions">Charging sessions per week</label><input id="sessions" type="number" min="0" step=".5" value="2"></div>
 <div class="field"><label for="charge">Average charge level per session (%)</label><input id="charge" type="number" min="0" max="100" step="5" value="100"><p class="hint">For example, 50% means each session adds half the battery capacity.</p></div>
 <div class="field"><label for="losses">Charging energy losses (%)</label><input id="losses" type="number" min="0" step="5" value="0"><p class="hint">Accounts for electricity lost during charging. Use 0% if you do not want to include losses.</p></div>
-</div><div class="note">Yellow fields are user inputs. Results recalculate automatically. Monthly charging is calculated using 4 weeks per month.</div></div>
+</div><div class="note">Yellow fields are user inputs. Results recalculate automatically. Monthly charging is calculated using 4 weeks per month. VAT is calculated at 12.5% on the electricity fee only.</div></div>
 <div id="error" class="error" role="alert"></div>
 <div class="actions"><button id="copy" type="button">Copy my results</button><button id="reset" class="secondary" type="button">Reset inputs</button></div>
 </section>
 <aside class="panel results" aria-live="polite"><h2>Your estimated monthly savings</h2>
 <div class="compare"><div class="metric"><div class="tag">BEFORE SURCHARGE</div><div class="pct" id="beforePct">—</div><small id="beforeMoney">—</small></div><div class="metric after"><div class="tag">AFTER SURCHARGE</div><div class="pct" id="afterPct">—</div><small id="afterMoney">—</small></div></div>
-<div class="highlight"><div class="muted">EV charging cost incl. surcharge / month</div><div class="amount" id="evCost">—</div></div>
+<div class="highlight"><div class="muted">EV charging cost incl. surcharge &amp; VAT / month</div><div class="amount" id="evCost">—</div></div>
 
 <div style="margin-top:14px">
   <h3>Monthly EV Charging</h3>
   <div class="rowline"><span>EV charging consumption per month</span><strong id="evMonthly">—</strong></div>
   <div class="rowline"><span>EV charging consumption electricity fee / month</span><strong id="tariffExtra">—</strong></div>
+  <div class="rowline"><span>VAT on electricity fee @12.5%</span><strong id="evVat">—</strong></div>
   <div class="rowline"><span>EV charging New Renewable surcharge / month</span><strong id="surchargeExtra">—</strong></div>
-  <div class="rowline"><span>Total EV charging costs (fee + surcharge) / month</span><strong id="evTotalMonthly">—</strong></div>
+  <div class="rowline"><span>Total EV charging costs (fee + surcharge + VAT) / month</span><strong id="evTotalMonthly">—</strong></div>
 </div>
 
 <details>
@@ -56,19 +57,21 @@ details{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}summar
   <h3 style="margin-top:12px">Household Consumption without EV</h3>
   <div class="rowline"><span>Household electricity consumption per month</span><strong id="householdUsage1">—</strong></div>
   <div class="rowline"><span>Existing electricity fee / month</span><strong id="householdTariff">—</strong></div>
+  <div class="rowline"><span>VAT on electricity fee @12.5%</span><strong id="householdVat">—</strong></div>
   <div class="rowline"><span>New Renewable energy surcharge / month</span><strong id="householdSurcharge">—</strong></div>
-  <div class="rowline"><span>Total household electricity costs (fee + surcharge) / month</span><strong id="householdCost">—</strong></div>
+  <div class="rowline"><span>Total household electricity costs (fee + surcharge + VAT) / month</span><strong id="householdCost">—</strong></div>
 
   <h3 style="margin-top:16px">Household Consumption with EV</h3>
   <div class="rowline"><span>Household electricity consumption (incl. EV) per month</span><strong id="totalUsage1">—</strong></div>
   <div class="rowline"><span>Existing Electricity fee (incl. EV) / month</span><strong id="totalTariff">—</strong></div>
+  <div class="rowline"><span>VAT on electricity fee @12.5%</span><strong id="totalVat">—</strong></div>
   <div class="rowline"><span>New Renewable energy surcharge (incl. EV) / month</span><strong id="totalSurcharge">—</strong></div>
-  <div class="rowline"><span>Total household electricity costs (fee + surcharge) (incl. EV) / month</span><strong id="totalHouseholdCost">—</strong></div>
+  <div class="rowline"><span>Total household electricity costs (fee + surcharge + VAT) (incl. EV) / month</span><strong id="totalHouseholdCost">—</strong></div>
 
   <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
     <div class="rowline"><span>Previous monthly fuel spend avoided</span><strong id="fuelAvoided">—</strong></div>
-    <div class="rowline"><span>Net monthly savings BEFORE surcharge</span><strong id="netBefore">—</strong></div>
-    <div class="rowline"><span>Net monthly savings AFTER surcharge</span><strong id="netAfter">—</strong></div>
+    <div class="rowline"><span>Net monthly savings BEFORE surcharge (incl. VAT)</span><strong id="netBefore">—</strong></div>
+    <div class="rowline"><span>Net monthly savings AFTER surcharge (incl. VAT)</span><strong id="netAfter">—</strong></div>
     <div class="rowline"><span>Reduction in savings</span><strong id="reduction">—</strong></div>
   </div>
 </details>
@@ -79,26 +82,29 @@ details{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}summar
   <h3 style="margin-top:12px">EV Charging</h3>
   <div class="rowline"><span>EV charging consumption per two-month bill</span><strong id="evTwo">—</strong></div>
   <div class="rowline"><span>EV charging consumption electricity fee (2 months)</span><strong id="tariffExtra2">—</strong></div>
+  <div class="rowline"><span>VAT on electricity fee @12.5%</span><strong id="evVat2">—</strong></div>
   <div class="rowline"><span>EV charging New Renewable surcharge (2 months)</span><strong id="surchargeExtra2">—</strong></div>
-  <div class="rowline"><span>Total EV charging costs (fee + surcharge) (2 months)</span><strong id="evTotal2">—</strong></div>
+  <div class="rowline"><span>Total EV charging costs (fee + surcharge + VAT) (2 months)</span><strong id="evTotal2">—</strong></div>
 
   <h3 style="margin-top:16px">Household Consumption without EV</h3>
   <div class="rowline"><span>Household electricity consumption</span><strong id="householdUsage">—</strong></div>
   <div class="rowline"><span>Existing electricity fee</span><strong id="householdTariff2">—</strong></div>
+  <div class="rowline"><span>VAT on electricity fee @12.5%</span><strong id="householdVat2">—</strong></div>
   <div class="rowline"><span>New Renewable energy surcharge</span><strong id="householdSurcharge2">—</strong></div>
-  <div class="rowline"><span>Total household electricity costs (fee + surcharge)</span><strong id="householdCost2">—</strong></div>
+  <div class="rowline"><span>Total household electricity costs (fee + surcharge + VAT)</span><strong id="householdCost2">—</strong></div>
 
   <h3 style="margin-top:16px">Household Consumption with EV</h3>
   <div class="rowline"><span>Household electricity consumption (incl. EV)</span><strong id="totalUsage">—</strong></div>
   <div class="rowline"><span>Existing Electricity fee (incl. EV)</span><strong id="totalTariff2">—</strong></div>
+  <div class="rowline"><span>VAT on electricity fee @12.5%</span><strong id="totalVat2">—</strong></div>
   <div class="rowline"><span>New Renewable energy surcharge (incl. EV)</span><strong id="totalSurcharge2">—</strong></div>
-  <div class="rowline"><span>Total household electricity costs (fee + surcharge) (incl. EV)</span><strong id="totalHouseholdCost2">—</strong></div>
+  <div class="rowline"><span>Total household electricity costs (fee + surcharge + VAT) (incl. EV)</span><strong id="totalHouseholdCost2">—</strong></div>
 </details>
 
 
 <div class="note" id="summary" style="margin-top:13px">Enter your details to calculate your savings.</div>
 <details><summary>Tariff and surcharge assumptions</summary>
-  <p>These are the assumptions in your uploaded spreadsheet. The surcharge is calculated progressively across the consumption bands.</p>
+  <p>These are the assumptions in your uploaded spreadsheet. The surcharge is calculated progressively across the consumption bands. VAT is 12.5% of the electricity fee only.</p>
   <div class="rategrid">
     <label for="r1">Existing tariff: first 400 kWh (TT$/kWh)</label><input id="r1" type="number" value=".26" readonly>
     <label for="r2">Existing tariff: 401–1,000 kWh (TT$/kWh)</label><input id="r2" type="number" value=".32" readonly>
@@ -116,6 +122,7 @@ details{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}summar
 </aside></main><div class="foot">Calculations happen in your browser. No sign-in, personal data collection or shared inputs. Estimates only; verify current T&amp;TEC rates and your actual bill.</div></div>
 <script>
 (()=>{const $=id=>document.getElementById(id);
+const VAT_RATE = 0.125;
 const fmt=n=>new Intl.NumberFormat('en-TT',{style:'currency',currency:'TTD',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number.isFinite(n)?n:0);
 const num=n=>new Intl.NumberFormat('en-TT',{maximumFractionDigits:2}).format(n);
 const percent=n=>(n*100).toFixed(1)+'%';
@@ -131,54 +138,72 @@ function calc(){
  const total=household+ev2;
  const tariff=k=>Math.min(k,400)*v.r1+Math.max(Math.min(k-400,600),0)*v.r2+Math.max(k-1000,0)*v.r3+v.customer;
  const surcharge=k=>Math.max(Math.min(k-2000,700),0)*v.s2+Math.max(Math.min(k-2700,300),0)*v.s3+Math.max(Math.min(k-3000,500),0)*v.s4+Math.max(Math.min(k-3500,2500),0)*v.s5+Math.max(k-6000,0)*v.s6;
+
  const householdTariff=tariff(household)/2;
+ const householdVat=householdTariff*VAT_RATE;
  const householdSurcharge=surcharge(household)/2;
- const householdCost=householdTariff+householdSurcharge;
+ const householdCost=householdTariff+householdVat+householdSurcharge;
+
  const totalTariff=tariff(total)/2;
+ const totalVat=totalTariff*VAT_RATE;
  const totalSurcharge=surcharge(total)/2;
- const totalHouseholdCost=totalTariff+totalSurcharge;
+ const totalHouseholdCost=totalTariff+totalVat+totalSurcharge;
+
  const tariffExtra=(tariff(total)-tariff(household))/2;
+ const evVat=tariffExtra*VAT_RATE;
  const surchargeExtra=(surcharge(total)-surcharge(household))/2;
- const cost=tariffExtra+surchargeExtra;
+ const cost=tariffExtra+evVat+surchargeExtra;
+
  const tariffExtra2 = tariffExtra * 2;
+ const evVat2 = tariffExtra2 * VAT_RATE;
  const surchargeExtra2 = surchargeExtra * 2;
+
  const householdTariff2 = tariff(household);
+ const householdVat2 = householdTariff2 * VAT_RATE;
  const householdSurcharge2 = surcharge(household);
- const householdCost2 = householdTariff2 + householdSurcharge2;
+ const householdCost2 = householdTariff2 + householdVat2 + householdSurcharge2;
+
  const totalTariff2 = tariff(total);
+ const totalVat2 = totalTariff2 * VAT_RATE;
  const totalSurcharge2 = surcharge(total);
- const totalHouseholdCost2 = totalTariff2 + totalSurcharge2;
- const before=v.fuel-tariffExtra, after=v.fuel-cost;
+ const totalHouseholdCost2 = totalTariff2 + totalVat2 + totalSurcharge2;
+
+ const before=v.fuel-(tariffExtra+evVat), after=v.fuel-cost;
  const beforePct=v.fuel?before/v.fuel:0, afterPct=v.fuel?after/v.fuel:0;
  const reduction=beforePct-afterPct;
- const out={beforePct,afterPct,before,after,evMonth,ev2,tariffExtra,surchargeExtra,cost,fuel:v.fuel,reduction,household,total};
+
  $('beforePct').textContent=percent(beforePct);$('afterPct').textContent=percent(afterPct);
  $('beforeMoney').textContent=fmt(before)+' net savings/month';$('afterMoney').textContent=fmt(after)+' net savings/month';
  $('evCost').textContent=fmt(cost);$('evMonthly').textContent=num(evMonth)+' kWh';$('evTwo').textContent=num(ev2)+' kWh';
- $('tariffExtra').textContent=fmt(tariffExtra);$('surchargeExtra').textContent=fmt(surchargeExtra);
+ $('tariffExtra').textContent=fmt(tariffExtra);$('evVat').textContent=fmt(evVat);$('surchargeExtra').textContent=fmt(surchargeExtra);
  $('householdUsage').textContent=num(household)+' kWh';
  $('householdUsage1').textContent = num(household / 2) + ' kWh';
  $('householdTariff').textContent=fmt(householdTariff);
+ $('householdVat').textContent=fmt(householdVat);
  $('householdSurcharge').textContent=fmt(householdSurcharge);
  $('householdCost').textContent=fmt(householdCost);
  $('totalUsage').textContent=num(total)+' kWh';
  $('totalUsage1').textContent = num(total / 2) + ' kWh';
  $('totalTariff').textContent=fmt(totalTariff);
+ $('totalVat').textContent=fmt(totalVat);
  $('totalSurcharge').textContent=fmt(totalSurcharge);
  $('totalHouseholdCost').textContent=fmt(totalHouseholdCost);
  $('tariffExtra2').textContent = fmt(tariffExtra2);
+ $('evVat2').textContent = fmt(evVat2);
  $('surchargeExtra2').textContent = fmt(surchargeExtra2);
  $('evTotalMonthly').textContent = fmt(cost);
- $('evTotal2').textContent = fmt(tariffExtra2 + surchargeExtra2);
+ $('evTotal2').textContent = fmt(tariffExtra2 + evVat2 + surchargeExtra2);
  $('householdTariff2').textContent = fmt(householdTariff2);
+ $('householdVat2').textContent = fmt(householdVat2);
  $('householdSurcharge2').textContent = fmt(householdSurcharge2);
  $('householdCost2').textContent = fmt(householdCost2);
  $('totalTariff2').textContent = fmt(totalTariff2);
+ $('totalVat2').textContent = fmt(totalVat2);
  $('totalSurcharge2').textContent = fmt(totalSurcharge2);
  $('totalHouseholdCost2').textContent = fmt(totalHouseholdCost2);
  $('fuelAvoided').textContent=fmt(v.fuel);$('netBefore').textContent=fmt(before);$('netAfter').textContent=fmt(after);$('reduction').textContent=percent(reduction);
- $('summary').textContent=after>=0?`Based on these entries, estimated net savings after the surcharge are ${fmt(after)} per month.`:`Based on these entries, EV electricity costs exceed previous fuel spending by ${fmt(Math.abs(after))} per month.`;
- shareText=['EV Savings Calculator – Trinidad & Tobago',`Household consumption without EV: ${num(household)} kWh per two-month bill`,`Total household consumption with EV: ${num(total)} kWh per two-month bill`,`Previous monthly fuel spend: ${fmt(v.fuel)}`,`Battery capacity: ${num(v.battery)} kWh`,`Charging sessions per week: ${num(v.sessions)}`,`Average charge per session: ${num(v.charge)}%`,`Charging energy losses: ${num(v.losses)}%`,`EV electricity per month: ${num(evMonth)} kWh`,`Additional tariff cost/month: ${fmt(tariffExtra)}`,`Additional surcharge/month: ${fmt(surchargeExtra)}`,`Total additional EV electricity cost/month: ${fmt(cost)}`,`Net savings before surcharge: ${fmt(before)} (${percent(beforePct)})`,`Net savings after surcharge: ${fmt(after)} (${percent(afterPct)})`,`Reduction in savings: ${percent(reduction)}`,'Estimate only; verify current T&TEC rates and actual bill.'].join('\\n');
+ $('summary').textContent=after>=0?`Based on these entries, estimated net savings after the surcharge and VAT are ${fmt(after)} per month.`:`Based on these entries, EV electricity costs (incl. VAT) exceed previous fuel spending by ${fmt(Math.abs(after))} per month.`;
+ shareText=['EV Savings Calculator – Trinidad & Tobago',`Household consumption without EV: ${num(household)} kWh per two-month bill`,`Total household consumption with EV: ${num(total)} kWh per two-month bill`,`Previous monthly fuel spend: ${fmt(v.fuel)}`,`Battery capacity: ${num(v.battery)} kWh`,`Charging sessions per week: ${num(v.sessions)}`,`Average charge per session: ${num(v.charge)}%`,`Charging energy losses: ${num(v.losses)}%`,`EV electricity per month: ${num(evMonth)} kWh`,`Additional tariff cost/month: ${fmt(tariffExtra)}`,`VAT on electricity fee @12.5%: ${fmt(evVat)}`,`Additional surcharge/month: ${fmt(surchargeExtra)}`,`Total additional EV electricity cost (incl. VAT)/month: ${fmt(cost)}`,`Net savings before surcharge (incl. VAT): ${fmt(before)} (${percent(beforePct)})`,`Net savings after surcharge (incl. VAT): ${fmt(after)} (${percent(afterPct)})`,`Reduction in savings: ${percent(reduction)}`,'Estimate only; verify current T&TEC rates and actual bill.'].join('\n');
 }
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));
 $('reset').addEventListener('click',()=>{const defaults={actual:'2000',includes:'No',fuel:'800',battery:'80',sessions:'2',charge:'100',losses:'0',r1:'.26',r2:'.32',r3:'.37',customer:'6',s1:'0',s2:'.85',s3:'1',s4:'1.2',s5:'1.4',s6:'1.7'};for(const [k,val] of Object.entries(defaults))$(k).value=val;calc();});
