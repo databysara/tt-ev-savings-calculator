@@ -47,6 +47,7 @@ details{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}summar
   <div class="rowline"><span>EV charging consumption per month</span><strong id="evMonthly">—</strong></div>
   <div class="rowline"><span>EV charging consumption electricity fee / month</span><strong id="tariffExtra">—</strong></div>
   <div class="rowline"><span>EV charging New Renewable surcharge / month</span><strong id="surchargeExtra">—</strong></div>
+  <div class="rowline"><span>Total EV charging costs (fee + surcharge) / month</span><strong id="evTotalMonthly">—</strong></div>
 </div>
 
 <details>
@@ -79,6 +80,7 @@ details{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}summar
   <div class="rowline"><span>EV charging consumption per two-month bill</span><strong id="evTwo">—</strong></div>
   <div class="rowline"><span>EV charging consumption electricity fee (2 months)</span><strong id="tariffExtra2">—</strong></div>
   <div class="rowline"><span>EV charging New Renewable surcharge (2 months)</span><strong id="surchargeExtra2">—</strong></div>
+  <div class="rowline"><span>Total EV charging costs (fee + surcharge) (2 months)</span><strong id="evTotal2">—</strong></div>
 
   <h3 style="margin-top:16px">Household Consumption without EV</h3>
   <div class="rowline"><span>Household electricity consumption</span><strong id="householdUsage">—</strong></div>
@@ -166,6 +168,8 @@ function calc(){
  $('totalHouseholdCost').textContent=fmt(totalHouseholdCost);
  $('tariffExtra2').textContent = fmt(tariffExtra2);
  $('surchargeExtra2').textContent = fmt(surchargeExtra2);
+ $('evTotalMonthly').textContent = fmt(cost);
+ $('evTotal2').textContent = fmt(tariffExtra2 + surchargeExtra2);
  $('householdTariff2').textContent = fmt(householdTariff2);
  $('householdSurcharge2').textContent = fmt(householdSurcharge2);
  $('householdCost2').textContent = fmt(householdCost2);
